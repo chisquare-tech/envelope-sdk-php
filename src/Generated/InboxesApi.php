@@ -88,6 +88,31 @@ final class InboxesApi
     }
 
     /**
+     * Get an inbox's settings
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function getSetting(string $id): mixed
+    {
+        return $this->t->request('GET', '/inboxes/' . rawurlencode($id) . '/settings', [], [], null, false, false);
+    }
+
+    /**
+     * Change an inbox's settings The signature is added to every send from the inbox (text and HTML) unless the send passes signature: false. The auto-reply answers each sender at most once every 4 days, and never mailing lists, automatic mail or unauthenticated senders (RFC 3834). forwardTo emails that address a confirmation link; forwarding starts once it is followed, resending each message from th…
+     *
+     * @param string $id
+     * @param array{autoReply?: array, forwardTo?: string, signatureHtml?: string, signatureText?: string} $body
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function updateSetting(string $id, array $body): mixed
+    {
+        return $this->t->request('PUT', '/inboxes/' . rawurlencode($id) . '/settings', [], [], $body, false, false);
+    }
+
+    /**
      * Simulate an inbound message to a sandbox inbox (test mode) Writes the message into an inbox on the project's sandbox domain as if it had arrived: it is indexed, threaded (send inReplyTo / references to reply into a thread), emits message.received (data.simulated = true, authentication results none) and reaches your webhooks. Nothing touches the internet. Counts toward the test-mode daily cap (1…
      *
      * @param string $id

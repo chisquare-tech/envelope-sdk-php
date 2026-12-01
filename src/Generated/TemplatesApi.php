@@ -27,9 +27,9 @@ final class TemplatesApi
     }
 
     /**
-     * Create a template (as a draft) subject, html and text are Handlebars-compatible: {{name}} (HTML-escaped in html), {{{raw}}}, {{#if}}/{{else}}, {{#unless}}, {{#each}} with @index/@key, {{#with}}, {{lookup}}. Partials and custom helpers are refused. `variables` is an optional schema (name, type, required). Publish it before sending with templateId. Scope templates:write.
+     * Create a template (as a draft) subject, html and text are Handlebars-compatible: {{name}} (HTML-escaped in html), {{{raw}}}, {{#if}}/{{else}}, {{#unless}}, {{#each}} with @index/@key, {{#with}}, {{lookup}}. Partials and custom helpers are refused. `variables` is an optional schema (name, type, required). `locales` holds the subject, html and text again per language tag; a send's locale picks th…
      *
-     * @param array{html?: string, name?: string, subject?: string, text?: string, variables?: list<array>} $body
+     * @param array{html?: string, locales?: array, name?: string, subject?: string, text?: string, variables?: list<array>} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
@@ -54,7 +54,7 @@ final class TemplatesApi
      * Change a template's draft (templates:write)
      *
      * @param string $id
-     * @param array{html?: string, name?: string, subject?: string, text?: string, variables?: list<array>} $body
+     * @param array{html?: string, locales?: array, name?: string, subject?: string, text?: string, variables?: list<array>} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
@@ -91,7 +91,7 @@ final class TemplatesApi
      * Preview a template with sample variables Renders the current published version, a given version, or the draft; lists missing variables instead of failing. Scope templates:read.
      *
      * @param string $id
-     * @param array{draft?: bool, variables?: array, version?: int} $body
+     * @param array{draft?: bool, locale?: string, variables?: array, version?: int} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */

@@ -27,9 +27,9 @@ final class MessagesApi
     }
 
     /**
-     * Send a message Accepted (202) once durably queued; delivery is asynchronous — follow it with GET /messages/{id}/trace or webhooks. Send an Idempotency-Key header to make retries safe (24 h; reuse with a different body is 409). Use templateId + variables instead of subject/text/html to render a template.
+     * Send a message Accepted (202) once durably queued; delivery is asynchronous — follow it with GET /messages/{id}/trace or webhooks. Send an Idempotency-Key header to make retries safe (24 h; reuse with a different body is 409). Use templateId + variables instead of subject/text/html to render a template. Set sendAt (a minute to 30 days ahead) to schedule it; POST /messages/{id}/cancel stops it…
      *
-     * @param array{attachments?: list<array>, bcc?: list<string>, cc?: list<string>, from?: string, fromName?: string, headers?: array, html?: string, inReplyTo?: string, mailboxId?: string, subject?: string, templateId?: string, text?: string, threadId?: string, to?: list<string>, variables?: array} $body
+     * @param array{attachments?: list<array>, bcc?: list<string>, cc?: list<string>, from?: string, fromName?: string, headers?: array, html?: string, inReplyTo?: string, locale?: string, mailboxId?: string, sendAt?: string, signature?: bool, subject?: string, templateId?: string, text?: string, threadId?: string, to?: list<string>, trackClicks?: bool, trackOpens?: bool, variables?: array} $body
      * @param array{idempotencyKey?: string} $options
      * @return array
      * @throws \Envelope\EnvelopeException
@@ -37,6 +37,18 @@ final class MessagesApi
     public function send(array $body, array $options = []): mixed
     {
         return $this->t->request('POST', '/messages', [], ['Idempotency-Key' => $options['idempotencyKey'] ?? null], $body, false, false);
+    }
+
+    /**
+     * Send up to 100 messages Each message is sent on its own, as POST /messages would (an idempotencyKey per message makes retries safe): the answer (207) lists, in order, each one's result or error.
+     *
+     * @param array{messages?: list<array>} $body
+     * @return list<array>
+     * @throws \Envelope\EnvelopeException
+     */
+    public function sendBatch(array $body): mixed
+    {
+        return $this->t->request('POST', '/messages/batch', [], [], $body, false, false);
     }
 
     /**
@@ -74,6 +86,18 @@ final class MessagesApi
     public function patchMessage(string $id, array $body): mixed
     {
         return $this->t->request('PATCH', '/messages/' . rawurlencode($id) . '', [], [], $body, false, false);
+    }
+
+    /**
+     * Cancel a scheduled message Stops a message sent with sendAt before it goes; 409 once it is on its way.
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function cancel(string $id): mixed
+    {
+        return $this->t->request('POST', '/messages/' . rawurlencode($id) . '/cancel', [], [], null, false, false);
     }
 
     /**

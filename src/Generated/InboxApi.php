@@ -42,7 +42,7 @@ final class InboxApi
      * Change a message's read/starred state, folder or triage state
      *
      * @param string $id
-     * @param array{folder?: string, labels?: list<string>, seen?: bool, starred?: bool, triageState?: string} $body
+     * @param array{folder?: string, labels?: list<string>, resurfaceAt?: string, seen?: bool, starred?: bool, triageState?: string} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
@@ -87,5 +87,17 @@ final class InboxApi
     public function body(string $id, array $options = []): mixed
     {
         return $this->t->request('GET', '/inbox/' . rawurlencode($id) . '/body', ['images' => $options['images'] ?? null], [], null, false, false);
+    }
+
+    /**
+     * Download the original message (.eml) The message exactly as stored (RFC 5322), served as a message/rfc822 download.
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function raw(string $id): mixed
+    {
+        return $this->t->request('GET', '/inbox/' . rawurlencode($id) . '/raw', [], [], null, false, false);
     }
 }

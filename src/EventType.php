@@ -8,8 +8,10 @@ namespace Envelope;
 /** Every event type (the event catalog). */
 final class EventType
 {
-    /** A message was accepted for sending. It is stored, so it will be sent even if the mail-server is briefly unavailable. */
+    /** A message was accepted for sending. It is stored, so it will be sent even if the mail-server is briefly unavailable. A scheduled one carries send_at. */
     public const MESSAGE_QUEUED = 'message.queued';
+    /** A scheduled message was cancelled before it was sent. */
+    public const MESSAGE_CANCELED = 'message.canceled';
     /** The mail-server accepted the message for delivery. */
     public const MESSAGE_SENT = 'message.sent';
     /** The recipient's server accepted the message. */
@@ -24,8 +26,10 @@ final class EventType
     public const MESSAGE_COMPLAINED = 'message.complained';
     /** The message was not sent because a recipient is on the suppression list. */
     public const MESSAGE_SUPPRESSED = 'message.suppressed';
-    /** A recipient opened the message (only when open tracking is on). */
+    /** A recipient opened the message (only when open tracking is on; an Envelope reader only if they allowed you read receipts). */
     public const MESSAGE_OPENED = 'message.opened';
+    /** A recipient followed a link in the message (only when click tracking is on; data.url is the link). */
+    public const MESSAGE_CLICKED = 'message.clicked';
     /** A message arrived in one of your inboxes. */
     public const MESSAGE_RECEIVED = 'message.received';
     /** A label was added to a message. */
