@@ -30,6 +30,7 @@ final class Envelope
     public readonly Generated\ProjectApi $project;
     public readonly Generated\PushApi $push;
     public readonly Generated\SendingApi $sending;
+    public readonly Generated\SubaccountsApi $subaccounts;
     public readonly Generated\SuppressionsApi $suppressions;
     public readonly Generated\TemplatesApi $templates;
     public readonly Generated\ThreadsApi $threads;
@@ -59,6 +60,7 @@ final class Envelope
         $this->project = new Generated\ProjectApi($t);
         $this->push = new Generated\PushApi($t);
         $this->sending = new Generated\SendingApi($t);
+        $this->subaccounts = new Generated\SubaccountsApi($t);
         $this->suppressions = new Generated\SuppressionsApi($t);
         $this->templates = new Generated\TemplatesApi($t);
         $this->threads = new Generated\ThreadsApi($t);

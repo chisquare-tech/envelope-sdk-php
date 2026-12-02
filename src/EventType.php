@@ -50,6 +50,18 @@ final class EventType
     public const INBOX_UPDATED = 'inbox.updated';
     /** An inbox was deleted. */
     public const INBOX_DELETED = 'inbox.deleted';
+    /** A sub-account was created. */
+    public const SUBACCOUNT_CREATED = 'subaccount.created';
+    /** A sub-account's name, externalId, metadata, notifyEmail or limits changed. */
+    public const SUBACCOUNT_UPDATED = 'subaccount.updated';
+    /** A sub-account was deleted; its keys were revoked. */
+    public const SUBACCOUNT_DELETED = 'subaccount.deleted';
+    /** A sub-account was suspended: its domains no longer send or receive. data.reason is business, limit, complaints or bounces. */
+    public const SUBACCOUNT_SUSPENDED = 'subaccount.suspended';
+    /** A suspended sub-account was resumed. */
+    public const SUBACCOUNT_RESUMED = 'subaccount.resumed';
+    /** A sub-account reached one of its limits (data.limit names it); sends or creates past it are refused. */
+    public const SUBACCOUNT_LIMIT_REACHED = 'subaccount.limit_reached';
     /** A domain was added. */
     public const DOMAIN_CREATED = 'domain.created';
     /** A domain's DNS records were verified; it can send and receive. */

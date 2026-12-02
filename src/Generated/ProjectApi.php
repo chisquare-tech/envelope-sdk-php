@@ -48,4 +48,16 @@ final class ProjectApi
     {
         return $this->t->request('POST', '/project/keys', [], ['Idempotency-Key' => $options['idempotencyKey'] ?? null], $body, false, false);
     }
+
+    /**
+     * Every sub-account's usage in a month, as CSV One row per sub-account and one for your own mail; the emails column adds up to the emails Envelope bills the project for that month. month is YYYY-MM. Scope subaccounts:read.
+     *
+     * @param array{month?: string} $options
+     * @return string
+     * @throws \Envelope\EnvelopeException
+     */
+    public function usageCSV(array $options = []): mixed
+    {
+        return $this->t->request('GET', '/project/usage/subaccounts.csv', ['month' => $options['month'] ?? null], [], null, false, false);
+    }
 }
