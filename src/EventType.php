@@ -50,6 +50,8 @@ final class EventType
     public const INBOX_UPDATED = 'inbox.updated';
     /** An inbox was deleted. */
     public const INBOX_DELETED = 'inbox.deleted';
+    /** Your white-label brand's records verified; sub-accounts' new domains are made under it. */
+    public const PROJECT_BRAND_VERIFIED = 'project.brand_verified';
     /** A sub-account was created. */
     public const SUBACCOUNT_CREATED = 'subaccount.created';
     /** A sub-account's name, externalId, metadata, notifyEmail or limits changed. */
