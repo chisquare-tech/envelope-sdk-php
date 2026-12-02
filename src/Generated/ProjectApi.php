@@ -26,6 +26,28 @@ final class ProjectApi
     }
 
     /**
+     * Get, or (POST …/check) check, your brand Your white-label brand: its domain, DKIM selector, DMARC reporting address, notice sender and templates, and the records to publish once under it (mx., spf., imap., smtp., mail., track.). Once they verify (project.brand_verified), your sub-accounts' new domains are made under the brand. It is set in the dashboard (with a fresh authenticator code) and c…
+     *
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function getBrand(): mixed
+    {
+        return $this->t->request('GET', '/project/brand', [], [], null, false, false);
+    }
+
+    /**
+     * Get, or (POST …/check) check, your brand Your white-label brand: its domain, DKIM selector, DMARC reporting address, notice sender and templates, and the records to publish once under it (mx., spf., imap., smtp., mail., track.). Once they verify (project.brand_verified), your sub-accounts' new domains are made under the brand. It is set in the dashboard (with a fresh authenticator code) and c…
+     *
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function checkBrand(): mixed
+    {
+        return $this->t->request('POST', '/project/brand/check', [], [], null, false, false);
+    }
+
+    /**
      * List keys
      *
      * @return array

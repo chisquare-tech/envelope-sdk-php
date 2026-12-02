@@ -342,6 +342,18 @@ final class DomainsApi
     }
 
     /**
+     * Move a sub-account's domain onto your brand For a domain made before your brand verified: its MX, SPF and DMARC records name your brand and a DKIM key under your brand's selector is staged; publish the new records and verify. The old ones keep working until then, and the old key retires a week after the new one signs. Scope domains:write.
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function reissue(string $id): mixed
+    {
+        return $this->t->request('POST', '/domains/' . rawurlencode($id) . '/records/reissue', [], [], null, false, false);
+    }
+
+    /**
      * Resume
      *
      * @param string $id
