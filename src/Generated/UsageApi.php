@@ -24,4 +24,15 @@ final class UsageApi
     {
         return $this->t->request('GET', '/usage', [], [], null, false, false);
     }
+
+    /**
+     * Email usage
+     *
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function emailUsage(): mixed
+    {
+        return $this->t->request('GET', '/usage/emails', [], [], null, false, false);
+    }
 }
