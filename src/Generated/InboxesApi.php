@@ -70,7 +70,7 @@ final class InboxesApi
      * @return array
      * @throws \Envelope\EnvelopeException
      */
-    public function update(string $id, array $body): mixed
+    public function updatePut(string $id, array $body): mixed
     {
         return $this->t->request('PUT', '/inboxes/' . rawurlencode($id) . '', [], [], $body, false, false);
     }
@@ -83,7 +83,7 @@ final class InboxesApi
      * @return array
      * @throws \Envelope\EnvelopeException
      */
-    public function inboxesUpdate_patch_inboxes_id(string $id, array $body): mixed
+    public function update(string $id, array $body): mixed
     {
         return $this->t->request('PATCH', '/inboxes/' . rawurlencode($id) . '', [], [], $body, false, false);
     }
