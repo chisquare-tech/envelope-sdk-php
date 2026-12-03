@@ -22,7 +22,7 @@ final class EventType
     public const MESSAGE_BOUNCED = 'message.bounced';
     /** The message could not be sent (for example, every retry was used up). */
     public const MESSAGE_FAILED = 'message.failed';
-    /** A recipient marked the message as spam. */
+    /** A recipient marked the message as spam, reported by their provider's feedback loop. data: recipient, messageId, inboxId, subaccountId, feedbackType (abuse, fraud, virus or other), receivedAt. The recipient is suppressed (complaint) and the complaint counts in the sender's rates. */
     public const MESSAGE_COMPLAINED = 'message.complained';
     /** The message was not sent because a recipient is on the suppression list. */
     public const MESSAGE_SUPPRESSED = 'message.suppressed';
@@ -46,6 +46,10 @@ final class EventType
     public const THREAD_ARCHIVED = 'thread.archived';
     /** An inbox was created. */
     public const INBOX_CREATED = 'inbox.created';
+    /** Sending from an inbox was paused: its bounce or complaint rate ran high (data.reason, bounceRate, complaintRate). Its sub-account's other inboxes keep sending. data.resumeAllowed is false after a second pause within 7 days: support resumes it. */
+    public const INBOX_SENDING_PAUSED = 'inbox.sending_paused';
+    /** Sending from a paused inbox was resumed (by you, with POST /v1/inboxes/{id}/sending/resume, or by support). */
+    public const INBOX_SENDING_RESUMED = 'inbox.sending_resumed';
     /** An inbox's settings changed. */
     public const INBOX_UPDATED = 'inbox.updated';
     /** An inbox was deleted. */

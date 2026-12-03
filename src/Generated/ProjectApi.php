@@ -15,7 +15,7 @@ final class ProjectApi
     }
 
     /**
-     * Project
+     * The project Its mode, usage this month, sending (its own daily limit and today's count; staff set a reseller project's limit) and the calling key's reach.
      *
      * @return array
      * @throws \Envelope\EnvelopeException

@@ -27,9 +27,9 @@ final class InboxesApi
     }
 
     /**
-     * Create an inbox An inbox is an address on one of your domains that the API sends from and receives into. It has no password and cannot be used from a mail app. On the project's sandbox domain it receives only simulated mail (POST /inboxes/{id}/simulate). Scope inboxes:write.
+     * Create an inbox An inbox is an address on one of your domains that the API sends from and receives into. It has no password and cannot be used from a mail app. On the project's sandbox domain it receives only simulated mail (POST /inboxes/{id}/simulate). dailyLimit (optional) is its own daily sending limit, checked after the project's and its sub-account's: past it a send answers 429 limit_reac…
      *
-     * @param array{displayName?: string, domainId?: string, localPart?: string, metadata?: array} $body
+     * @param array{dailyLimit?: int, displayName?: string, domainId?: string, localPart?: string, metadata?: array} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
@@ -51,7 +51,7 @@ final class InboxesApi
     }
 
     /**
-     * Get (inboxes:read) or delete (inboxes:write) an inbox
+     * Get (inboxes:read) or delete (inboxes:write) an inbox GET returns health: the inbox's last 7 days of sending (sent, delivered, bounced, complained, their rates, sentToday) and whether its sending is paused, with the reason.
      *
      * @param string $id
      * @return array
@@ -63,20 +63,33 @@ final class InboxesApi
     }
 
     /**
-     * Change an inbox's display name or metadata (inboxes:write)
+     * Change an inbox's display name, metadata or daily limit (inboxes:write) dailyLimit sets the inbox's own daily sending limit; null removes it.
      *
      * @param string $id
-     * @param array{displayName?: string, metadata?: array} $body
+     * @param array{dailyLimit?: int, displayName?: string, metadata?: array} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
     public function update(string $id, array $body): mixed
     {
+        return $this->t->request('PUT', '/inboxes/' . rawurlencode($id) . '', [], [], $body, false, false);
+    }
+
+    /**
+     * Change an inbox's display name, metadata or daily limit (inboxes:write) dailyLimit sets the inbox's own daily sending limit; null removes it.
+     *
+     * @param string $id
+     * @param array{dailyLimit?: int, displayName?: string, metadata?: array} $body
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function inboxesUpdate_patch_inboxes_id(string $id, array $body): mixed
+    {
         return $this->t->request('PATCH', '/inboxes/' . rawurlencode($id) . '', [], [], $body, false, false);
     }
 
     /**
-     * Get (inboxes:read) or delete (inboxes:write) an inbox
+     * Get (inboxes:read) or delete (inboxes:write) an inbox GET returns health: the inbox's last 7 days of sending (sent, delivered, bounced, complained, their rates, sentToday) and whether its sending is paused, with the reason.
      *
      * @param string $id
      * @return array
@@ -85,6 +98,18 @@ final class InboxesApi
     public function delete(string $id): mixed
     {
         return $this->t->request('DELETE', '/inboxes/' . rawurlencode($id) . '', [], [], null, false, false);
+    }
+
+    /**
+     * Resume an inbox's sending An inbox whose bounces or complaints run high is paused (inbox.sending_paused); check its list, then resume it here. A second pause within 7 days answers 403 support_required: support resumes it. Scope inboxes:write.
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function resumeSending(string $id): mixed
+    {
+        return $this->t->request('POST', '/inboxes/' . rawurlencode($id) . '/sending/resume', [], [], null, false, false);
     }
 
     /**
