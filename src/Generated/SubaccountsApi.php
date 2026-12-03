@@ -91,10 +91,10 @@ final class SubaccountsApi
     }
 
     /**
-     * Set a sub-account's limits maxDomains, maxMailboxes, dailyMessages, monthlyMessages; null is no limit of its own below your plan's. Your plan is checked first, then the sub-account's: creates past a limit answer 409 subaccount_limit, sends 429 limit_reached with Retry-After; subaccount.limit_reached is sent once per limit and period. Its sending ramp and bounce and complaint thresholds are its …
+     * Set a sub-account's limits maxDomains, maxMailboxes, dailyMessages, monthlyMessages; null is no limit of its own below your plan's. rampStart is where its daily sending limit starts (between 50 and the project's daily limit), rampMax how far it ramps. Your plan is checked first, then the sub-account's: creates past a limit answer 409 subaccount_limit, sends 429 limit_reached with Retry-After; s…
      *
      * @param string $id
-     * @param array{dailyMessages?: int, maxDomains?: int, maxMailboxes?: int, monthlyMessages?: int} $body
+     * @param array{dailyMessages?: int, maxDomains?: int, maxMailboxes?: int, monthlyMessages?: int, rampMax?: int, rampStart?: int} $body
      * @return array
      * @throws \Envelope\EnvelopeException
      */
