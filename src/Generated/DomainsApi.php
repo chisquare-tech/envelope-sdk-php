@@ -76,16 +76,16 @@ final class DomainsApi
     }
 
     /**
-     * Get a domain, or (POST …/verify) re-check its DNS
+     * Remove a domain Mail to it and from it stops. A domain that still has mailboxes or inboxes is refused with 409 domain_not_empty unless force=true, which removes them too. A person in the dashboard confirms with a step-up. Scope domains:write.
      *
      * @param string $id
-     * @param array{xStepUp?: string} $options
+     * @param array{force?: bool, xStepUp?: string} $options
      * @return array
      * @throws \Envelope\EnvelopeException
      */
     public function delete(string $id, array $options = []): mixed
     {
-        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '', [], ['X-Step-Up' => $options['xStepUp'] ?? null], null, false, false);
+        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '', ['force' => $options['force'] ?? null], ['X-Step-Up' => $options['xStepUp'] ?? null], null, false, false);
     }
 
     /**
@@ -248,14 +248,12 @@ final class DomainsApi
      *
      * @param string $id
      * @param string $mailboxId
-     * @param array{displayName?: string, localPart?: string} $body
-     * @param array{idempotencyKey?: string} $options
      * @return array
      * @throws \Envelope\EnvelopeException
      */
-    public function deleteMailbox(string $id, string $mailboxId, array $body, array $options = []): mixed
+    public function deleteMailbox(string $id, string $mailboxId): mixed
     {
-        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '/mailboxes/' . rawurlencode($mailboxId) . '', [], ['Idempotency-Key' => $options['idempotencyKey'] ?? null], $body, false, false);
+        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '/mailboxes/' . rawurlencode($mailboxId) . '', [], [], null, false, false);
     }
 
     /**
@@ -293,14 +291,13 @@ final class DomainsApi
      * @param string $id
      * @param string $mailboxId
      * @param string $credentialId
-     * @param array{label?: string} $body
      * @param array{xStepUp?: string} $options
      * @return array
      * @throws \Envelope\EnvelopeException
      */
-    public function revokeCredential(string $id, string $mailboxId, string $credentialId, array $body, array $options = []): mixed
+    public function revokeCredential(string $id, string $mailboxId, string $credentialId, array $options = []): mixed
     {
-        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '/mailboxes/' . rawurlencode($mailboxId) . '/credentials/' . rawurlencode($credentialId) . '', [], ['X-Step-Up' => $options['xStepUp'] ?? null], $body, false, false);
+        return $this->t->request('DELETE', '/domains/' . rawurlencode($id) . '/mailboxes/' . rawurlencode($mailboxId) . '/credentials/' . rawurlencode($credentialId) . '', [], ['X-Step-Up' => $options['xStepUp'] ?? null], null, false, false);
     }
 
     /**
