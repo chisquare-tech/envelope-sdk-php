@@ -81,13 +81,13 @@ final class SubaccountsApi
      *
      * @param string $id
      * @param array{mode?: string, name?: string, scopes?: list<string>} $body
-     * @param array{idempotencyKey?: string} $options
+     * @param array{idempotencyKey?: string, xStepUp?: string} $options
      * @return array
      * @throws \Envelope\EnvelopeException
      */
     public function createKey(string $id, array $body, array $options = []): mixed
     {
-        return $this->t->request('POST', '/subaccounts/' . rawurlencode($id) . '/keys', [], ['Idempotency-Key' => $options['idempotencyKey'] ?? null], $body, false, false);
+        return $this->t->request('POST', '/subaccounts/' . rawurlencode($id) . '/keys', [], ['Idempotency-Key' => $options['idempotencyKey'] ?? null, 'X-Step-Up' => $options['xStepUp'] ?? null], $body, false, false);
     }
 
     /**
