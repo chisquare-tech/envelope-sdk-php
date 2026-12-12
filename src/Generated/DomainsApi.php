@@ -76,6 +76,19 @@ final class DomainsApi
     }
 
     /**
+     * Update a domain's metadata or default tracking metadata (your own key-values, at most 4 KB) replaces the domain's. tracking.opens and tracking.clicks set what a send from this domain does when it leaves trackOpens or trackClicks out; a field left out stays as it is, and both start off. Emits domain.updated. Scope domains:write.
+     *
+     * @param string $id
+     * @param array{metadata?: array, tracking?: array} $body
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function update(string $id, array $body): mixed
+    {
+        return $this->t->request('PATCH', '/domains/' . rawurlencode($id) . '', [], [], $body, false, false);
+    }
+
+    /**
      * Remove a domain Mail to it and from it stops. A domain that still has mailboxes or inboxes is refused with 409 domain_not_empty unless force=true, which removes them too. A person in the dashboard confirms with a step-up. Scope domains:write.
      *
      * @param string $id
