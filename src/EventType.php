@@ -74,6 +74,8 @@ final class EventType
     public const DOMAIN_VERIFIED = 'domain.verified';
     /** A domain was removed. */
     public const DOMAIN_DELETED = 'domain.deleted';
+    /** A domain's metadata or default tracking changed. */
+    public const DOMAIN_UPDATED = 'domain.updated';
     /** A hosted domain was suspended: it no longer sends or receives. */
     public const DOMAIN_SUSPENDED = 'domain.suspended';
     /** A suspended domain was resumed. */
