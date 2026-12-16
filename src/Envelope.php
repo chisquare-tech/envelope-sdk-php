@@ -20,6 +20,7 @@ final class Envelope
     public readonly Generated\InboxApi $inbox;
     public readonly Generated\InboxesApi $inboxes;
     public readonly Generated\LabelsApi $labels;
+    public readonly Generated\LogsApi $logs;
     public readonly Generated\MailAppsApi $mailApps;
     public readonly Generated\MailboxesApi $mailboxes;
     public readonly Generated\MessagesApi $messages;
@@ -29,6 +30,7 @@ final class Envelope
     public readonly Generated\PrivacyApi $privacy;
     public readonly Generated\ProjectApi $project;
     public readonly Generated\PushApi $push;
+    public readonly Generated\SearchApi $search;
     public readonly Generated\SendingApi $sending;
     public readonly Generated\SubaccountsApi $subaccounts;
     public readonly Generated\SuppressionsApi $suppressions;
@@ -50,6 +52,7 @@ final class Envelope
         $this->inbox = new Generated\InboxApi($t);
         $this->inboxes = new Generated\InboxesApi($t);
         $this->labels = new Generated\LabelsApi($t);
+        $this->logs = new Generated\LogsApi($t);
         $this->mailApps = new Generated\MailAppsApi($t);
         $this->mailboxes = new Generated\MailboxesApi($t);
         $this->messages = new Generated\MessagesApi($t);
@@ -59,6 +62,7 @@ final class Envelope
         $this->privacy = new Generated\PrivacyApi($t);
         $this->project = new Generated\ProjectApi($t);
         $this->push = new Generated\PushApi($t);
+        $this->search = new Generated\SearchApi($t);
         $this->sending = new Generated\SendingApi($t);
         $this->subaccounts = new Generated\SubaccountsApi($t);
         $this->suppressions = new Generated\SuppressionsApi($t);
