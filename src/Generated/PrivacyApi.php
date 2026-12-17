@@ -63,6 +63,30 @@ final class PrivacyApi
     }
 
     /**
+     * Erase one person's data Starts erasing an email address from the project, or from the sub-account named by Envelope-Subaccount (a project's erasure covers its sub-accounts). In that scope the messages sent to or received from the address are deleted, including the stored copies of inbox mail, its drafts, test-mode captures and queued sends; the address leaves threads and is redacted in events a…
+     *
+     * @param array{email?: string} $body
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function createErasure(array $body): mixed
+    {
+        return $this->t->request('POST', '/privacy/erasures', [], [], $body, false, false);
+    }
+
+    /**
+     * Get an erasure status is pending, running, completed or failed; counts says what was removed or redacted. Needs the privacy:write scope.
+     *
+     * @param string $id
+     * @return array
+     * @throws \Envelope\EnvelopeException
+     */
+    public function getErasure(string $id): mixed
+    {
+        return $this->t->request('GET', '/privacy/erasures/' . rawurlencode($id) . '', [], [], null, false, false);
+    }
+
+    /**
      * List read-receipt preferences
      *
      * @param array{mailboxId?: string} $options

@@ -44,6 +44,8 @@ final class EventType
     public const THREAD_UPDATED = 'thread.updated';
     /** A conversation was archived. */
     public const THREAD_ARCHIVED = 'thread.archived';
+    /** An erasure finished (POST /v1/privacy/erasures): the address's messages are deleted and it is redacted everywhere in the scope (data.erasureId, data.counts). The address is never in the event. */
+    public const PRIVACY_ERASURE_COMPLETED = 'privacy.erasure_completed';
     /** An inbox was created. */
     public const INBOX_CREATED = 'inbox.created';
     /** Sending from an inbox was paused: its bounce or complaint rate ran high (data.reason, bounceRate, complaintRate). Its sub-account's other inboxes keep sending. data.resumeAllowed is false after a second pause within 7 days: support resumes it. */
