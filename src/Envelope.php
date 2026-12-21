@@ -8,7 +8,7 @@ namespace Envelope;
 /** The Envelope API. */
 final class Envelope
 {
-    public const DEFAULT_BASE_URL = 'https://api.envelope.mx/v1';
+    public const DEFAULT_BASE_URL = 'https://api.onenvelope.com/v1';
 
     public readonly Generated\ApikeysApi $apikeys;
     public readonly Generated\AutomationsApi $automations;
